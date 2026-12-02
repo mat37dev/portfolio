@@ -5,8 +5,8 @@ export const FILTERS = ["Tous", "Web", "Mobile", "Jeux vidéo", "DevOps"];
 
 export const PROJECTS = [
     {
-        id: "skimate",
-        title: "SkiMate",
+        id: "onski",
+        title: "OnSki",
         category: "Mobile",
         year: "2025",
         featured: true,
@@ -15,8 +15,8 @@ export const PROJECTS = [
             "Application mobile qui centralise les données utiles aux skieurs : conditions météo, cartographie des domaines skiables et informations en temps réel sur les stations françaises.",
         stack: ["Symfony", "React Native", "React", "MapBox", "SQL", "NoSQL"],
         href: "https://github.com/mat37dev",
-        image: "skimate",
-        imageAlt: "Couverture de SkiMate : logo pingouin et écrans météo, plan des pistes et webcams",
+        image: "onski",
+        imageAlt: "Couverture d'OnSki : logo pingouin et écrans accueil, météo et plan des pistes en 3D",
         platform: "iOS & Android",
     },
     {
