@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('projets : phare, six cartes, liens', async ({ page }) => {
   await page.goto('/#projets');
   const sec = page.locator('[data-intro="projets"]');
-  await expect(sec.locator('[data-intro="featured"] h3')).toHaveText('SkiMate');
+  await expect(sec.locator('[data-intro="featured"] h3')).toHaveText('OnSki');
   await expect(sec.locator('[data-intro="card"]')).toHaveCount(6);
   await expect(sec.locator('a[data-intro="card"][href="https://github.com/mat37dev/notre-cuisine"]')).toHaveAttribute('target', '_blank');
   await expect(sec.locator('[data-intro="card"][data-nolink]')).toHaveCount(1);

@@ -5,9 +5,9 @@ import { EXPERIENCES, EDUCATION } from '../../src/app/data/experience.js';
 import { SKILL_GROUPS } from '../../src/app/data/skills.js';
 import { PROFILE } from '../../src/app/data/profile.js';
 
-test('sept projets, un seul phare, SkiMate', () => {
+test('sept projets, un seul phare, OnSki', () => {
   assert.equal(PROJECTS.length, 7);
-  assert.equal(featuredProject().title, 'SkiMate');
+  assert.equal(featuredProject().title, 'OnSki');
   assert.equal(otherProjects().length, 6);
 });
 

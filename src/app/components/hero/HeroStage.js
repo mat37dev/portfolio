@@ -5,7 +5,7 @@ import { PROFILE } from "@/app/data/profile";
 import { PROJECT_IMAGES } from "@/app/data/projectImages";
 
 /**
- * Scène à trois cartes du hero (spec §4.3-2) : couverture SkiMate à gauche,
+ * Scène à trois cartes du hero (spec §4.3-2) : couverture OnSki à gauche,
  * photo au centre, couverture Notre cuisine à droite, trois étiquettes.
  * Parallaxe douce à la souris, désactivée si l'utilisateur préfère moins de
  * mouvement. Sous 860 px seule la photo reste (CSS).
@@ -45,8 +45,8 @@ export default function HeroStage() {
 
     return (
         <div ref={ref} className="stage" data-intro="stage">
-            <a href="#projets" className="c l" data-intro="card-left" data-depth="1.4" aria-label="Voir le projet SkiMate">
-                <Image src={PROJECT_IMAGES.skimate} alt="" width={300} height={180} sizes="300px" />
+            <a href="#projets" className="c l" data-intro="card-left" data-depth="1.4" aria-label="Voir le projet OnSki">
+                <Image src={PROJECT_IMAGES.onski} alt="" width={300} height={180} sizes="300px" />
             </a>
             <figure className="c m" data-intro="card-photo" data-depth="0.6">
                 <Image
