@@ -22,7 +22,7 @@ export const PROFILE = {
     cv: "/cv.pdf",
     links: {
         github: "https://github.com/mat37dev",
-        linkedin: "https://www.linkedin.com/in/mathieu-crosnier-b78a16238/",
+        linkedin: "https://www.linkedin.com/in/mathieucrosnier/",
         malt: "https://www.malt.fr/profile/mathieucrosnier",
         instagram: "https://www.instagram.com/mat37dev/",
         facebook: "https://www.facebook.com/profile.php?id=61560816496604",
