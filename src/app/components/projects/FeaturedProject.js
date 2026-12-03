@@ -33,7 +33,7 @@ export default function FeaturedProject({ project }) {
                         src={PROJECT_IMAGES[project.image]}
                         alt={project.imageAlt}
                         width={480}
-                        height={280}
+                        height={270}
                         sizes="(max-width: 859px) calc(100vw - 64px), 480px"
                     />
                 </div>
