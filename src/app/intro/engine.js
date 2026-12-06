@@ -1495,7 +1495,7 @@ export function startBuildIntro({
         if (!running) return;
         if (e.target instanceof Element && e.target.closest(".bi-golive")) return;
         if (e.cancelable && e.type !== "touchstart") e.preventDefault();
-        finish(true);
+        finish(true, true);
     };
     const onWheel = () => { if (running) finish(true); };
     const onResize = () => {
@@ -1524,10 +1524,42 @@ export function startBuildIntro({
     skipBtn.addEventListener("click", (e) => { e.stopPropagation(); finish(true); });
     replayBtn.addEventListener("click", () => play());
 
+    // « Rejouer l'intro » apparaît à la place de « Passer l'intro », donc sous le
+    // doigt ou le curseur qui vient de passer l'intro. Sans précaution, le clic
+    // qui termine ce même geste (clic émis après un tap, double clic) le
+    // déclenche et relance l'intro. Après un « passer », il reste donc invisible
+    // et inactif jusqu'à la fin du geste, puis REPLAY_ARM_MS de plus.
+    const REPLAY_ARM_MS = 700;
+    const RELEASE = ["pointerup", "pointercancel", "mouseup", "touchend", "touchcancel"];
+    let armTimer = 0;
+    let releaseTimer = 0;
+    const armSoon = () => {
+        stopWaitingRelease();
+        clearTimeout(armTimer);
+        armTimer = setTimeout(() => replayBtn.classList.remove("bi-arming"), REPLAY_ARM_MS);
+    };
+    function stopWaitingRelease() {
+        for (const t of RELEASE) window.removeEventListener(t, armSoon, true);
+        clearTimeout(releaseTimer);
+    }
+    function disarmReplay(waitRelease) {
+        cancelArming();
+        replayBtn.classList.add("bi-arming");
+        if (!waitRelease) return armSoon();
+        for (const t of RELEASE) window.addEventListener(t, armSoon, true);
+        releaseTimer = setTimeout(armSoon, 4000); // geste relâché hors de la fenêtre
+    }
+    function cancelArming() {
+        stopWaitingRelease();
+        clearTimeout(armTimer);
+        replayBtn.classList.remove("bi-arming");
+    }
+
     // ---------- cycle de vie ----------
     function mount() {
         if (mobile) document.body.append(world, hud);
         else document.body.append(grid, world, rul, hud);
+        cancelArming();
         replayBtn.remove();
     }
     function unmountOverlay() {
@@ -1622,7 +1654,7 @@ export function startBuildIntro({
         listen(true);
     }
 
-    function finish(wasSkipped) {
+    function finish(wasSkipped, byPointer = false) {
         if (!running) return;
         running = false;
         phase = "idle";
@@ -1644,6 +1676,7 @@ export function startBuildIntro({
         root.classList.remove("bi-live");
         root.classList.add(wasSkipped ? "bi-skipped" : "bi-done");
         replayBtn.title = wasSkipped ? `Intro passée à ${elapsed.toFixed(1)} s` : `Construit par ${cursors.length} curseurs en ${elapsed.toFixed(1)} s`;
+        if (wasSkipped) disarmReplay(byPointer);
         document.body.appendChild(replayBtn);
         if (!wasSkipped) window.scrollTo({ top: 0, behavior: "smooth" });
         log(wasSkipped ? "finish:skip" : "finish:done");
@@ -1659,6 +1692,7 @@ export function startBuildIntro({
         if (running) { running = false; listen(false); }
         restoreDom();
         unmountOverlay();
+        cancelArming();
         replayBtn.remove();
         dropGuests();
         cursors.forEach((c) => c.el.remove());

@@ -273,6 +273,12 @@ html.bi-live .stage .c {
     color: var(--on-acc);
     border-color: transparent;
     font-family: var(--font-sans), system-ui, sans-serif;
+    transition: opacity 0.25s;
+}
+/* Juste après un « passer » : le geste en cours ne doit pas le déclencher. */
+.bi-replay.bi-arming {
+    opacity: 0;
+    pointer-events: none;
 }
 .bi-replay b {
     font-weight: 700;
